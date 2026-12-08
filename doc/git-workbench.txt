@@ -1,0 +1,76 @@
+*git-workbench.txt*   Changelists, selective commits, and Git review
+
+Git Workbench                                       *git-workbench*
+
+Requirements ~
+
+Neovim 0.11 or later and Git 2.41 or later. Hosted review uses `gh` or
+`glab` with the corresponding account already authenticated.
+
+                                                       *:GitWorkbench*
+:GitWorkbench [action]
+        Open the Changes panel for the current Git worktree. Complete the
+        optional action with <Tab>, or use `:GitWorkbench actions`.
+
+Press ? in a Git Workbench view to open the action menu. Use j, k, or
+the arrow keys to highlight an action. Press <CR> to select it or <Esc>
+to close the menu. The menu lists Workbench commands and shortcuts for
+the current view.
+
+For rollback or deletion, review the file list and enter 2 to confirm.
+Rollback discards staged and unstaged changes. Fully check each tracked
+file before using checked rollback. Confirming deletion permanently
+removes the listed untracked files from disk.
+
+Use <Space> to check files, hunks, or lines before choosing Move checked
+changes to a changelist. Enter the number of an existing changelist or
+choose Create a changelist to move the checked changes to a new list.
+
+Changes panel ~
+
+    <CR>      Expand a changelist or open a file diff
+    <Space>   Include or exclude the current list, file, hunk, or line
+    <Del>     Delete unversioned files after confirmation
+    m         Move selected edits to another list
+    n/e/d     Create, edit, or delete a changelist
+    a         Make a changelist active
+    A         Select all changes in the active changelist
+    c/C       Commit or commit and open the push preview
+    p         Review outgoing commits before pushing
+    t         Switch to or from staging mode
+    s/u       Stage or unstage paths, hunks, or lines
+    o         Open source
+    r         Refresh
+    ?         Open action picker
+    q         Close the view
+
+Use Visual mode for several rows. In a changelist, staged, or unstaged
+file diff, press o or <CR> to open the working file at the selected line.
+Deleted lines jump to the corresponding replacement or the nearest
+surviving line. In staging mode, press `3` to compare HEAD, the index,
+and the worktree. Save buffers before committing their edits. Use
+`CTRL-S` in a commit message to submit.
+
+Press <Del> on an unversioned file or a Visual selection of file rows.
+For files checked with <Space>, press <Del> on the Unversioned Files
+heading. Confirmation permanently removes the listed files from disk.
+
+Each new change starts unchecked. The active changelist receives newly
+discovered tracked edits. Unchecked edits remain in their changelists
+after a commit. Changelist assignments, selections, and commit message
+drafts are stored per worktree under `stdpath('state')`.
+
+                                            *:GitWorkbench-recent-branches*
+:GitWorkbench recent-branches
+        List local branches by creation date, newest first. Dates come from
+        Git reflogs. Branches without a recorded creation event appear last.
+        Press <CR> on a branch to switch to it. The current branch is marked
+        with an asterisk.
+
+                                                         *git_workbench.setup()*
+`require('git_workbench').setup(opts)`
+        Configure the panel, Git executable, state directory, branch
+        protection patterns, and optional hosted review or commit checks.
+        See README.md for available options and examples.
+
+vim:tw=78:ts=8:noet:ft=help:norl:
